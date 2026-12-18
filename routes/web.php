@@ -22,7 +22,7 @@ Route::get('/', function () {
 
 // Guest routes (authentication)
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [LoginController::class, 'show'])->name('login.show');
+    Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.process');
 });
 

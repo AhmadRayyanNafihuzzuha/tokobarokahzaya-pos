@@ -37,7 +37,6 @@
 <body @class(['antialiased' => true])>
 
     {{-- Mobile sidebar overlay --}}
-    @livewire('sidebar-mobile-toggle')
 
     {{-- Sidebar --}}
     <aside x-data="{ open: false }" class="sidebar" x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
@@ -122,8 +121,13 @@
                 </button>
 
                 <div class="text-right hidden lg:block">
-                    <p class="text-sm font-medium text-gray-900">{{ auth()->user()->name ?? 'Pengguna' }}</p>
-                    <p class="text-xs text-gray-500">{{ auth()->user()->role->name ?? 'Cashier' }}</p>
+                    @auth
+                        <p class="text-sm font-medium text-gray-900">{{ auth()->user()->name ?? 'Pengguna' }}</p>
+                        <p class="text-xs text-gray-500">{{ auth()->user()->role->name ?? 'Cashier' }}</p>
+                    @else
+                        <p class="text-sm font-medium text-gray-900">Pengunjung</p>
+                        <p class="text-xs text-gray-500">Belum login</p>
+                    @endauth
                 </div>
 
                 <a href="{{ route('logout') }}" class="text-sm text-red-600 hover:text-red-800 font-medium">
