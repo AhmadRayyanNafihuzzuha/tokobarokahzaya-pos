@@ -78,6 +78,11 @@
                 Supplier
             </a>
 
+            <a href="{{ route('inventory.movements.index') }}" class="nav-item {{ request()->routeIs('inventory*') ? 'active' : '' }}">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2m-2 2h2a2 2 0 012 2v6a2 2 0 01-2 2z"></path></svg>
+                Inventaris
+            </a>
+
             <a href="#" class="nav-item">
                 <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                 Keuangan
@@ -135,9 +140,12 @@
                     @endauth
                 </div>
 
-                <a href="{{ route('logout') }}" class="text-sm text-red-600 hover:text-red-800 font-medium">
-                    Keluar
-                </a>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="text-sm text-red-600 hover:text-red-800 font-medium">
+                        Keluar
+                    </button>
+                </form>
             </div>
         </header>
 

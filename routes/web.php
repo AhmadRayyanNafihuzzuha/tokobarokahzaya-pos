@@ -4,9 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\UnitController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockAdjustmentController;
+use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\StockOpnameController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UnitController;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,9 +53,22 @@ Route::middleware('auth')->group(function () {
         return view('errors.404', ['message' => 'Halaman POS akan tersedia di Phase 4']);
     })->name('pos');
 
-    Route::get('/inventory', function () {
-        return view('errors.404', ['message' => 'Inventaris akan tersedia di Phase 3']);
-    })->name('inventory');
+    // Inventory (Owner only)
+    Route::middleware('owner')->name('inventory.')->group(function () {
+        // Stock movements history
+        Route::get('/inventory/movements', [StockMovementController::class, 'index'])->name('movements.index');
+        Route::get('/inventory/movements/product/{product}', [StockMovementController::class, 'product'])->name('movements.product');
+
+        // Stock adjustment
+        Route::get('/inventory/adjustment', [StockAdjustmentController::class, 'create'])->name('adjustment.create');
+        Route::post('/inventory/adjustment', [StockAdjustmentController::class, 'store'])->name('adjustment.store');
+
+        // Stock opname
+        Route::get('/inventory/opname', [StockOpnameController::class, 'index'])->name('opname.index');
+        Route::get('/inventory/opname/create', [StockOpnameController::class, 'create'])->name('opname.create');
+        Route::post('/inventory/opname', [StockOpnameController::class, 'store'])->name('opname.store');
+        Route::get('/inventory/opname/{stockOpname}', [StockOpnameController::class, 'show'])->name('opname.show');
+    });
 
     Route::get('/purchases', function () {
         return view('errors.404', ['message' => 'Pembelian akan tersedia di Phase 5']);
