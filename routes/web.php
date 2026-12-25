@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\UnitController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SupplierController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,7 +21,7 @@ use App\Http\Controllers\DashboardController;
 
 // Redirect root to dashboard or login
 Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login.show');
+    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
 });
 
 // Guest routes (authentication)
@@ -33,34 +37,26 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Placeholder routes untuk modul berikutnya (Phase 2+)
+    // Master Data (Owner only)
+    Route::middleware('owner')->prefix('master')->name('master.')->group(function () {
+        Route::resource('categories', CategoryController::class);
+        Route::resource('units', UnitController::class);
+        Route::resource('products', ProductController::class);
+        Route::resource('suppliers', SupplierController::class);
+    });
+
+    // Placeholder routes untuk modul berikutnya (Phase 3+)
     Route::get('/pos', function () {
         return view('errors.404', ['message' => 'Halaman POS akan tersedia di Phase 4']);
     })->name('pos');
 
-    Route::get('/products', function () {
-        return view('errors.404', ['message' => 'Manajemen Produk akan tersedia di Phase 2']);
-    })->name('products');
-
-    Route::get('/categories', function () {
-        return view('errors.404', ['message' => 'Kategori akan tersedia di Phase 2']);
-    })->name('categories');
-
-    Route::get('/units', function () {
-        return view('errors.404', ['message' => 'Satuan akan tersedia di Phase 2']);
-    })->name('units');
-
-    Route::get('/suppliers', function () {
-        return view('errors.404', ['message' => 'Supplier akan tersedia di Phase 2']);
-    })->name('suppliers');
+    Route::get('/inventory', function () {
+        return view('errors.404', ['message' => 'Inventaris akan tersedia di Phase 3']);
+    })->name('inventory');
 
     Route::get('/purchases', function () {
         return view('errors.404', ['message' => 'Pembelian akan tersedia di Phase 5']);
     })->name('purchases');
-
-    Route::get('/inventory', function () {
-        return view('errors.404', ['message' => 'Inventaris akan tersedia di Phase 3']);
-    })->name('inventory');
 
     Route::get('/finance', function () {
         return view('errors.404', ['message' => 'Keuangan akan tersedia di Phase 6']);

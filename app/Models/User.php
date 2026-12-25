@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Role;
 
 #[Fillable(['name', 'username', 'email', 'password', 'role_id', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
@@ -27,6 +28,31 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Get the role that owns the user.
+     */
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    /**
+     * Check if the user has the owner role.
+     */
+    public function isOwner()
+    {
+        return $this->role && $this->role->name === 'owner';
+    }
+
+    /**
+     * Check if the user has the cashier role.
+     */
+    public function isCashier()
+    {
+        return $this->role && $this->role->name === 'cashier';
     }
 }
